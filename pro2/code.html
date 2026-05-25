@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Quiz</title>
+  <link rel="stylesheet" href="code.css">
+</head>
+<body>
+  <!-- Background Coding Icons -->
+  <div id="bgIcons"></div>
+
+  <!-- Registration Form -->
+  <div id="userForm" class="quiz-box">
+    <h1>🎓 student information </h1>
+    <input type="text" id="username" placeholder="Enter your Name" required>
+    <input type="number" id="roll number" placeholder="Enter your roll number" required>
+    <input type="text" id="course" placeholder="Enter your Course" required>
+    <button id="startBtn">Start Quiz</button>
+  </div>
+
+  <!-- Quiz -->
+  <div id="quiz" class="quiz-box hidden">
+    <h2 id="question">Question Text</h2>
+    <div class="answer-container" data-option="a">A) <span id="a_text"></span></div>
+    <div class="answer-container" data-option="b">B) <span id="b_text"></span></div>
+    <div class="answer-container" data-option="c">C) <span id="c_text"></span></div>
+    <div class="answer-container" data-option="d">D) <span id="d_text"></span></div>
+    <div id="timer">Time Left: 20s</div>
+    <div class="progress-bar"><div id="progress"></div></div>
+  </div>
+
+
+  <script src="code.js"></script>
+</body>
+</html>

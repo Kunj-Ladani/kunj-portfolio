@@ -1,0 +1,88 @@
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to top right, #a8edea, #fed6e3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Background floating quiz icons */
+    .icon {
+      position: absolute;
+      font-size: 40px;
+      opacity: 0.2;
+      animation: float 12s linear infinite;
+    }
+
+    .icon:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .icon:nth-child(2) { left: 30%; font-size: 50px; animation-delay: 2s; }
+    .icon:nth-child(3) { left: 50%; font-size: 35px; animation-delay: 4s; }
+    .icon:nth-child(4) { left: 70%; font-size: 45px; animation-delay: 6s; }
+    .icon:nth-child(5) { left: 85%; font-size: 38px; animation-delay: 8s; }
+
+    @keyframes float {
+      0% { top: 100%; transform: scale(0.8) rotate(0deg); }
+      50% { transform: scale(1.1) rotate(180deg); }
+      100% { top: -10%; transform: scale(0.8) rotate(360deg); }
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      max-width: 400px;
+      width: 100%;
+      z-index: 1;
+    }
+
+    h1 {
+      text-align: center;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input {
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #6c63ff;
+      box-shadow: 0 0 6px rgba(108, 99, 255, 0.3);
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #6c63ff;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #5848d9;
+    }

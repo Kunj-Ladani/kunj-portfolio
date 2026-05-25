@@ -1,0 +1,206 @@
+:root {
+  --card-bg: rgba(255, 255, 255, 0.9);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: Inter, system-ui, Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* animated 5-color gradient background */
+body {
+  background: linear-gradient(-45deg,
+#FFB6C1 
+#ADD8E6
+#90EE90 
+#FFFACD
+#E6E6FA
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 50% 100%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 50% 0%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Card styling */
+.card {
+  max-width: 900px;     /* Bigger box */
+  margin: 40px auto;
+  padding: 32px;
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* Heading */
+.card h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 36px;
+  color: #0f4b57;
+}
+
+/* Stats row */
+.top-row {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.stat {
+  padding: 10px 20px;
+  text-align: center;
+}
+.stat .label { font-size: 14px; color: #2b6b73; }
+.stat div:last-child { font-size: 30px; font-weight: 700; color: #063640; }
+
+/* User info form */
+#userForm {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+#userForm input {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #cfd8dc;
+  font-size: 16px;
+}
+#startBtn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #ff9f3b;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Mode + Filter row */
+.selects {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.selects label {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: #063640;
+}
+.selects select {
+  flex: 1;
+  margin-left: 10px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5da;
+  font-size: 15px;
+}
+
+/* Typing area */
+.typing-area { margin-top: 18px; }
+.target {
+  min-height: 60px;
+  padding: 16px;
+  border-radius: 8px;
+  border: 3px solid #f0c27b;
+  background: linear-gradient(180deg,#ffffff,#fffaf0);
+  font-size: 22px;
+  letter-spacing: 4px;
+}
+#typingInput {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 8px;
+  border: 2px solid #064b55;
+  font-size: 18px;
+}
+
+/* Character colors */
+.target .char { padding: 2px 4px; border-radius: 4px; }
+.target .correct { background: rgba(80,200,120,0.18); color: green; }
+.target .wrong { background: rgba(255,80,80,0.12); color: #c03838; }
+
+/* Buttons */
+.buttons { display: flex; justify-content: center; margin-top: 16px; }
+#resetBtn {
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #00a6ff;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+#resetRecordBtn{
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #00a6ff;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  margin-left: 10px;
+}
+
+
+
+/* Footer */
+.footer-note {
+  margin-top: 16px;
+  text-align: center;
+  color: #334d52;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width:720px) {
+  .top-row { flex-direction: column; }
+  .selects { flex-direction: column; }
+  .card { margin: 20px; padding: 20px; }
+}
+/* background letters */
+.bg-letters {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* each letter */
+.bg-letters span {
+  position: absolute;
+  font-size: 4rem;
+  font-weight: bold;
+  opacity: 1.15;
+  animation: floatUp linear infinite;
+  color: hsl(var(--hue), 70%, 80%);
+}
+
+/* animation: move bottom → top */
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) scale(1.8);
+    opacity: 3.15;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 0;
+  }
+}

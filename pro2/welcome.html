@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="homepage.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ultra Welcome</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      background: linear-gradient(-45deg, #15de51, #b611d7, #da13b5, #cf0a10);
+      background-size: 400% 400%;
+      animation: gradientFlow 15s ease infinite;
+    }
+
+    /* Welcome text with animated gradient color */
+     h1 {
+      
+      color: white;
+      text-align: center;
+      animation: fadeIn 2s ease forwards;
+      font-family: 'Pacifico', cursive; 
+      font-size: 4rem;
+     
+    
+      animation: gradientText 6s ease infinite, slideDown 2s ease forwards;
+      text-shadow: 0 0 20px rgba(0,255,255,0.3);
+    }
+
+    /* Button */
+    .cta-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 40px;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 30px;
+      background: #09afc5;
+      color: #0f2027;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+      text-decoration: none;
+      font-weight: 600;
+      z-index: 2;
+      position: relative;
+
+      /* Hidden at first */
+      opacity: 0;
+      animation: fadeIn 2s ease forwards;
+      animation-delay: 2.5s;
+    }
+
+    .cta-btn:hover {
+      transform: scale(1.1);
+      background: rgb(4, 191, 216);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    /* Animated gradient waves background */
+    .wave {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: radial-gradient(circle at center, rgba(0, 212, 255, 0.2) 0%, transparent 70%);
+      animation: rotateWave 25s linear infinite;
+      z-index: 0;
+    }
+    .wave:nth-child(1) { animation-duration: 25s; }
+    .wave:nth-child(2) { animation-duration: 40s; background: radial-gradient(circle at center, rgba(58, 123, 213, 0.2) 0%, transparent 70%); }
+    .wave:nth-child(3) { animation-duration: 55s; background: radial-gradient(circle at center, rgba(142, 45, 226, 0.2) 0%, transparent 70%); }
+
+    /* Floating glowing particles */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(0, 200, 255, 0.6);
+      box-shadow: 0 0 10px rgba(0, 200, 255, 0.9);
+      animation: floatParticle linear infinite;
+      z-index: 1;
+    }
+
+    /* Animations */
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes gradientText {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes rotateWave {
+      from { transform: rotate(0deg) scale(1); }
+      to { transform: rotate(360deg) scale(1); }
+    }
+
+    @keyframes floatParticle {
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      50% { transform: translateY(-100px) scale(1.3); opacity: 0.7; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Content stays above effects */
+    .content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    button {
+  opacity: 0;
+  transform: scale(0.9);
+  animation: fadeInScale 1.5s ease forwards;
+  animation-delay: 3s; /* after text appears */
+}
+
+@keyframes fadeInScale {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+      background: black;
+      color: white;
+    }
+
+    /* Canvas Background */
+    #backgroundCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background: linear-gradient(120deg,black);
+      animation: backgroundShift 20s linear infinite;
+    }
+
+    @keyframes backgroundShift {
+      0% { filter: hue-rotate(0deg); }
+      50% { filter: hue-rotate(180deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    /* Content Center */
+    .content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 1;
+    }
+
+    .content h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      color: #fff;
+      text-shadow: 0 0 20px #00f7ff, 0 0 30px #00f7ff;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #00f7ff, 0 0 20px #00f7ff;
+      }
+      to {
+        text-shadow: 0 0 25px #00f7ff, 0 0 40px #00f7ff;
+      }
+    }
+
+    .content p {
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+      color: #ccc;
+      animation: fadeInUp 2s ease forwards;
+      animation-delay: 2s;
+      opacity: 0;
+    }
+
+    button {
+      padding: 14px 36px;
+      font-size: 1.2rem;
+      border: 2px solid #00f7ff;
+      background: transparent;
+      color: #00f7ff;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 10px #00f7ff, 0 0 20px #00f7ff inset;
+    }
+
+    button:hover {
+      background: #00f7ff;
+      color: #000;
+      box-shadow: 0 0 30px #00f7ff, 0 0 60px #00f7ff;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .content h1 {
+        font-size: 2.5rem;
+      }
+
+      .content p {
+        font-size: 1.2rem;
+      }
+
+      button {
+        font-size: 1rem;
+        padding: 12px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Canvas Background -->
+  <canvas id="backgroundCanvas"></canvas>
+
+  <!-- Main Content -->
+  <div class="content">
+    <h1 id="typed-text"></h1>
+    <p>Experience the Quiz test. Now.</p>
+    <button onclick="startExperience()"> started</button>
+  </div>
+
+  <script>
+    // Typing effect
+    const text = "Welcome to Quiz test!";
+    const typedText = document.getElementById("typed-text");
+    let index = 0;
+
+    function typeText() {
+      if (index < text.length) {
+        typedText.innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeText, 100);
+      }
+    }
+
+    window.onload = () => {
+      typeText();
+      initParticles();
+    };
+
+    function startExperience() {
+     
+      window.location.href = "homepage.html"; // Optional redirect
+    }
+
+    // Glowing particles on canvas
+    function initParticles() {
+      const canvas = document.getElementById('backgroundCanvas');
+      const ctx = canvas.getContext('2d');
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#00f7ff', '#ff00e6', '#00ff95', '#ff7b00'];
+      const particles = [];
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.radius = Math.random() * 2 + 1;
+          this.color = colors[Math.floor(Math.random() * colors.length)];
+          this.speedX = Math.random() * 1 - 0.5;
+          this.speedY = Math.random() * 1 - 0.5;
+        }
+
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+
+          if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+          if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.shadowColor = this.color;
+          ctx.shadowBlur = 10;
+          ctx.fill();
+        }
+      }
+
+      function createParticles() {
+        for (let i = 0; i < 150; i++) {
+          particles.push(new Particle());
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+        requestAnimationFrame(animate);
+      }
+
+      createParticles();
+      animate();
+
+      // Resize handling
+      window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+      });
+    }
+    function connectParticles() {
+  for (let a = 0; a < particles.length; a++) {
+    for (let b = a; b < particles.length; b++) {
+      let dx = particles[a].x - particles[b].x;
+      let dy = particles[a].y - particles[b].y;
+      let distance = Math.sqrt(dx * dx + dy * dy);
+      if (distance < 100) {
+        ctx.beginPath();
+        ctx.strokeStyle = "rgba(0,247,255,0.1)";
+        ctx.lineWidth = 0.5;
+        ctx.moveTo(particles[a].x, particles[a].y);
+        ctx.lineTo(particles[b].x, particles[b].y);
+        ctx.stroke();
+        ctx.closePath();
+      }
+    }
+  }
+}
+
+  </script>
+</body>
+</html>

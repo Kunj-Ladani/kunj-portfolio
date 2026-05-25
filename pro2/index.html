@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Landing Page</title>
+  <style>
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: 'Arial', sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(120deg,#f093fb,#f5576c);
+      position: relative;        
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: white;
+      text-align: center;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 25px;
+      background: #fff;
+      color: #f5576c;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .cta-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Animated floating circles */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes fadeIn { from {opacity:0} to {opacity:1;} }
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg);}
+      50% { transform: translateY(-50px) rotate(180deg);}
+      100% { transform: translateY(0) rotate(360deg);}
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome Quick quiz </h1>
+  <!-- "Get Started" button links to homepage.html -->
+  <a href="homepage.html" class="cta-btn">Get Started</a>
+
+  <script>
+    // Generate random floating circles
+    for(let i=0;i<15;i++){
+      const circle = document.createElement("div");
+      circle.className = "circle";
+      const size = Math.random()*60 + 20;
+      circle.style.width = `${size}px`;
+      circle.style.height = `${size}px`;
+      circle.style.left = `${Math.random()*100}%`;
+      circle.style.animationDuration = `${Math.random()*5 + 5}s`;
+      circle.style.animationDelay = `${Math.random()*5}s`;
+      document.body.appendChild(circle);
+    }
+  </script>
+</body>
+</html>

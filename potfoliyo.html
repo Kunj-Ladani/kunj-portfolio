@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+<link rel="stylesheet" href="potfoliyo.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+</head>
+<body>
+  <!-- BACKGROUND -->
+  <div id="particles-js"></div>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="logo">KL</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <h1>Hello, I'm <span class="highlight">KUNJ LADANI</span></h1>
+    <h2 class="typing"></h2>
+    <a href="#projects" class="btn">View My Work</a>
+  </section>
+
+  <!-- ABOUT (original) -->
+  <section id="about" class="section">
+    <h2>About Me</h2>
+    <p> I am a passionate developer who builds sleek, 
+      modern websites that are functional, animated, and user-friendly.
+      My goal is simple: to create digital experiences 
+      that leave a lasting impression.</p>
+  </section>
+
+  <!-- NEW ABOUT-SELF SECTION -->
+  <section class="section">
+    <h2>More About Myself</h2>
+    <div class="about-self">
+      <img src="propic.jpg" alt="Your Photo">
+      <p>I’m Kunj — a web developer who transforms ideas into modern, 
+        responsive websites. For 2.5+ years I’ve been refining my craft,
+         focusing on user experience, performance and elegant code.
+          My goal is simple: build digital products people love to use..
+        </p>
+   
+      <!-- INFO BOXES -->
+<div class="about-stats">
+  <div class="stat-card">
+    <i class="fas fa-briefcase"></i>
+    <h3>2+ Years</h3>
+    <p>Experience</p>
+  </div>
+
+  <div class="stat-card">
+    <i class="fas fa-map-marker-alt"></i>
+    <h3>Gujarat</h3>
+    <p>Gandhinagar</p>
+  </div>
+
+  <div class="stat-card">
+    <i class="fas fa-graduation-cap"></i>
+    <h3>BCA</h3>
+    <p>Kadi University</p>
+  </div>
+
+  <div class="stat-card">
+    <i class="fas fa-award"></i>
+    <h3>3+ Projects</h3>
+    <p>Completed</p>
+  </div>
+</div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <h2>Skills</h2>
+    <div class="skills-container">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JAVASCRIPT</div>
+      <div class="skill">JAVA</div>
+      <div class="skill">SQL</div>
+      <div class="skill">PYTHON</div>
+    </div>
+  </section>
+
+  <!-- PROJECT SECTION -->
+ <section id="projects" class="section">
+  <h2>Projects</h2>
+  <div class="projects-container">
+
+    <div class="project-card">
+      <img src="potfoliyo.html" alt="Project 1">
+      <h3>Portfolio</h3>
+      <p>My animated and responsive portfolio website.</p>
+
+      <!-- 👇 main view -->
+      <a href="potfoliyo.html" target="_blank" class="view-btn">View</a>
+
+      <!-- 👇 new tech buttons -->
+      <div class="project-btns">
+        <a>HTML</a>
+        <a>CSS</a>
+        <a>JS</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="quizpro.jpeg" alt="Project 2">
+      <h3>Quiz App</h3>
+      <p>Interactive quiz app with timer and animations.</p>
+
+      <a href="pro2/welcome.html" target="_blank" class="view-btn">View</a>
+
+      <div class="project-btns">
+        <a  class="tech-btn">HTML</a>
+        <a class="tech-btn">CSS</a>
+        <a  class="tech-btn">JS</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="test.webp" alt="Project 3">
+      <h3>Typing speed</h3>
+      <p>You can test your typing speed and improve your speed .</p>
+      
+      <a href="PRO3/WEL-COME.HTML" target="_blank" class="view-btn">View</a>
+
+      <div class="project-btns">
+        <a class="tech-btn">HTML</a>
+        <a class="tech-btn">CSS</a>
+        <a  class="tech-btn">JS</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- CONTACT -->
+  <section id="contact" class="section contact">
+    <h2>Contact Me</h2>
+    <form id="contact-form">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+
+  <!-- Dark / Light Toggle Button -->
+  <button class="mode-toggle" id="modeToggle">Light Mode</button>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script>
+    /* PARTICLES BACKGROUND */
+    particlesJS("particles-js",{
+      "particles":{"number":{"value":100},"size":{"value":3.5},"move":{"speed":2},"line_linked":{"enable":true,"color":"#00f5ff"}}
+    });
+
+    /* TYPING EFFECT */
+    const typing=document.querySelector(".typing");
+    const roles=["Web Developer","Designer","Freelancer","Coder"];
+    let i=0,j=0,isDeleting=false;
+    function type(){
+      if(i<roles.length){
+        if(!isDeleting && j<=roles[i].length){
+          typing.textContent=roles[i].substring(0,j++);
+        }else if(isDeleting && j>=0){
+          typing.textContent=roles[i].substring(0,j--);
+        }
+        if(j===roles[i].length+1){isDeleting=true;setTimeout(type,1000);return;}
+        else if(isDeleting && j===0){isDeleting=false;i++;if(i===roles.length)i=0;}
+      }
+      setTimeout(type,isDeleting?100:200);
+    }
+    type();
+
+    /* CONTACT FORM */
+    document.getElementById("contact-form").addEventListener("submit",function(e){
+      e.preventDefault();
+      alert("Message sent successfully! (Demo only, integrate EmailJS for real emails)");
+      this.reset();
+    });
+
+    /* DARK / LIGHT TOGGLE */
+    const toggleBtn=document.getElementById("modeToggle");
+    let light=false;
+    toggleBtn.addEventListener("click",()=>{
+      light=!light;
+      if(light){
+        document.body.style.setProperty('--bg','white');
+        document.body.style.setProperty('--text','#000');
+        toggleBtn.textContent="Dark Mode";
+      }else{
+        document.body.style.setProperty('--bg','black');
+        document.body.style.setProperty('--text','#fff');
+        toggleBtn.textContent="Light Mode";
+      }
+    });
+  </script>
+
+  <footer class="footer">
+  <div class="footer-container">
+
+    <!-- Column 1 -->
+    <div class="footer-col">
+      <h3>Kunj Ladani</h3>
+      <p>Creating beautiful digital experiences with modern web technologies. Passionate about clean code and intuitive user interfaces.</p>
+      <div class="footer-socials">
+        <a href="https://linkedin.com/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://wa.me/9904893718" target="_blank">
+        <i class="fab fa-whatsapp"></i> 
+        </a>
+        <a href="https://www.instagram.com/_kunj._.patel" target="_blank"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#home">› Home</a></li>
+        <li><a href="#about">› About</a></li>
+        <li><a href="#skills">› Skills</a></li>
+        <li><a href="#projects">› Projects</a></li>
+        <li><a href="#contact">› Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-col">
+      <h3>Contact Info</h3>
+      <ul class="contact-info">
+              <li><i class="fas fa-map-marker-alt "> </i>  Gujarat,Gandhinagar</li>
+              <link><li><i class="fas fa-envelope "> </i>  kunjladani222@gmail.com</li></link>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Kunj Ladani. All Rights Reserved. Designed with <span>❤️</span>
+  </div>
+</footer>
+
+<!-- Font Awesome CDN for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+</body>
+
+</html>

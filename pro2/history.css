@@ -1,0 +1,117 @@
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #f6d365, #fda085, #a1c4fd, #c2e9fb);
+      background-size: 300% 300%;
+      animation: bgmove 10s infinite alternate;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    @keyframes bgmove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    /* Sliding icons background */
+    .icons {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .icon {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.2;
+      animation: slideIcons 20s linear infinite;
+      color: white;
+    }
+    @keyframes slideIcons {
+      0% { transform: translateY(100vh); }
+      100% { transform: translateY(-120vh); }
+    }
+
+    .form-box, .quiz-box, .result-box {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      width: 400px;
+      text-align: center;
+      display: none;
+      z-index: 1;
+      position: relative;
+    }
+    .form-box { display: block; }
+
+    h1 { margin-bottom: 15px; }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      margin: 8px 0;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #45a049; }
+
+    #options button {
+      width: 100%;
+      margin: 5px 0;
+      text-align: left;
+      background: none;
+      border: 1px solid #999;
+      color: #333;
+      padding: 8px;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+    #options button:hover {
+      background: #e3f2fd;
+      transform: scale(1.02);
+    }
+    .correct { background: #4CAF50 !important; color: white; }
+    .wrong { background: #e74c3c !important; color: white; }
+
+    /* Timer container */
+    .timer-container {
+      margin-top: 15px;
+    }
+
+    #timeText {
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    /* Timer line with flowing gradient */
+    #timerLine {
+      height: 10px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #ff6a00, #ee0979, #00c6ff, #1cefff);
+      background-size: 400% 400%;
+      animation: gradientFlow 3s linear infinite;
+      transition: width 1s linear;
+      width: 100%;
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }

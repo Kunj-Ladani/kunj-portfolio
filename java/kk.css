@@ -1,0 +1,60 @@
+/* Basic page styling */
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: rgb(5, 231, 178);
+  text-align: center;
+  padding-top: 60px;
+}
+
+/* Simple fade-in animation */
+div, h2, p, button {
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Style for text */
+div {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 22px;
+  color: #ffcc00;
+}
+
+p {
+  font-size: 18px;
+  margin-top: 10px;
+  opacity: 0.9;
+}
+
+/* Attractive glowing button */
+button {
+  background: black;
+  color: #ffcc00;
+  border: 2px solid #5bd2fa;
+  padding: 12px 24px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Hover animation */
+button:hover {
+  background: #1992ba;
+  color: black;
+  box-shadow: 0 0 45px #1992ba;
+  transform: scale(1.05);
+}
+#two{
+    color: #ce4899;
+    font-weight: 900;
+}

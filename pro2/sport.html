@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sports Quiz</title>
+  <link rel="stylesheet" href="sport.css">
+</head>
+<body>
+
+  <!-- Background Sports Icons -->
+  <div class="bg-icons" id="bgIcons"></div>
+
+  <!-- Student Info Form -->
+  <div class="container" id="studentForm">
+    <h1>🎓 Student Information</h1>
+    <div class="student-form">
+      <input type="text" id="studentName" placeholder="Enter Your Name" required><br>
+      <input type="number" id="studentAge" placeholder="Enter Your Age" required><br>
+      <input type="text" id="favSport" placeholder="Enter Favorite Sport" required><br>
+      <button onclick="startQuiz()">Start Quiz</button>
+    </div>
+  </div>
+
+  <!-- Quiz -->
+  <div class="container" id="quizBox" style="display:none;">
+
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+    <div class="time-text" id="timeText">Time Left: 20s</div>
+    <div class="timer" id="timerBar"></div>
+  </div>
+
+  <!-- Result -->
+  <div class="result container" id="resultBox">
+    <h1>Quiz Completed!</h1>
+    <p>👤 Name: <b id="showName"></b></p>
+    <p>✅ Your Score: <b id="showScore"></b></p>
+    <button class="home-btn" onclick="window.location.href='homepage.html'">🏠 Home</button>
+  </div>
+
+  <script src="sport.js"></script>
+</body>
+</html>

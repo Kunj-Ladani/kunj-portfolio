@@ -1,0 +1,104 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+  background-size: 400% 400%;
+  animation: gradientBG 10s infinite alternate;
+  overflow: hidden;
+}
+
+/* moving gradient */
+@keyframes gradientBG {
+  0% { background-position: left top; }
+  100% { background-position: right bottom; }
+}
+
+/* floating icons */
+.icons {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+.icon {
+  position: absolute;
+  bottom: -50px;
+  font-size: 2rem;
+  animation: floatUp 15s linear infinite;
+}
+@keyframes floatUp {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* Form Box */
+.form-box, .quiz-box, .result-box {
+  background: white;
+  width: 400px;
+  margin: 80px auto;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  display: none;
+}
+.form-box { display: block; }
+input {
+  display: block;
+  width: 90%;
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #4cafef;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover { background: #0077cc; }
+
+/* Options */
+#options button {
+  background: #f0f0f0;
+  color: #000;
+  width: 100%;
+  margin: 5px 0;
+}
+#options button:hover {
+  background: #d0ebff;
+}
+
+/* Timer */
+.timer-container {
+  margin-top: 15px;
+  text-align: center;
+}
+#timerLine {
+  height: 8px;
+  width: 100%;
+  background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+  animation: flow 20s linear forwards;
+  border-radius: 5px;
+}
+@keyframes flow {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+#options button {
+  padding: 10px;
+  margin: 5px;
+  width: 100%;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#options button:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}

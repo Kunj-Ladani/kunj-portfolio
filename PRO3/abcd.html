@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Typing Test — Alphabet</title>
+  <link rel="stylesheet" href="abcd.css" />
+</head>
+<body>
+  <div class="bg-letters" aria-hidden="true"></div>
+
+  <div class="card">
+    <h1>Type the Alphabet</h1>
+
+    <div class="top-row">
+      <div class="stat">
+        <div class="label">Time</div>
+        <div id="time">0.000</div>
+      </div>
+      <div class="stat">
+        <div class="label">Speed (WPM)</div>
+        <div id="wpm">0</div>
+      </div>
+      <div class="stat">
+        <div class="label">Best Record (s)</div>
+        <div id="best">-</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <form id="userForm">
+        <input id="name" placeholder="Name" required />
+        <input id="age" placeholder="Age" type="number" min="1" required />
+        <button id="startBtn" type="submit">Start Test</button>
+      </form>
+
+      <div class="selects">
+        <label>
+          Mode:
+          <select id="modeSelect">
+            <option value="az">A-Z (Normal)</option>
+            <option value="az-sp">A-Z (Spaces)</option>
+            <option value="za">Z-A (Backwards)</option>
+            <option value="za-sp">Z-A (With Spaces)</option>
+            <option value="random">Random</option>
+          </select>
+        </label>
+
+        <label>
+          Filter High Scores:
+          <select id="filterSelect"></select>
+        </label>
+      </div>
+    </div>
+
+    <div class="typing-area">
+      <div id="textTarget" class="target"></div>
+      <input id="typingInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+    </div>
+
+    <div class="buttons">
+      <button id="resetBtn">Reset</button>
+      <button id="resetRecordBtn">Reset Record</button>
+    </div>
+
+    <div class="footer-note">
+      keep typing and remember who you wanted to be .
+    </div>
+  </div>
+  
+<script>
+const alpha = 'abcdefghijklmnopqrstuvwxyz';
+const els = {
+  name: document.getElementById('name'),
+  age: document.getElementById('age'),
+  startForm: document.getElementById('userForm'),
+  modeSelect: document.getElementById('modeSelect'),
+  filterSelect: document.getElementById('filterSelect'),
+  textTarget: document.getElementById('textTarget'),
+  typingInput: document.getElementById('typingInput'),
+  time: document.getElementById('time'),
+  wpm: document.getElementById('wpm'),
+  best: document.getElementById('best'),
+  resetBtn: document.getElementById('resetBtn'),
+  resetRecordBtn: document.getElementById('resetRecordBtn')
+};
+
+let targetString = '';
+let index = 0;
+let timer = null;
+let startTime = null;
+let running = false;
+let wrongTyped = false; // 🔴 track if user made mistake
+
+// best record load
+let bestRecord = localStorage.getItem('typing_best') 
+  ? Number(localStorage.getItem('typing_best')) 
+  : null;
+els.best.textContent = bestRecord !== null ? bestRecord.toFixed(3) : "-";
+
+// filter sync
+function syncFilterOptions() {
+  els.filterSelect.innerHTML = '';
+  Array.from(els.modeSelect.options).forEach(o => {
+    const opt = document.createElement('option');
+    opt.value = o.value; opt.text = o.text;
+    els.filterSelect.appendChild(opt);
+  });
+  els.filterSelect.value = els.modeSelect.value;
+}
+syncFilterOptions();
+
+function genTarget(mode) {
+  if (mode === 'az') return alpha;
+  if (mode === 'az-sp') return alpha.split('').join(' ');
+  if (mode === 'za') return alpha.split('').reverse().join('');
+  if (mode === 'za-sp') return alpha.split('').reverse().join(' ');
+  if (mode === 'random') {
+    const arr = alpha.split('');
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr.join('');
+  }
+  return alpha;
+}
+
+function renderTarget() {
+  els.textTarget.innerHTML = '';
+  targetString.split('').forEach(ch => {
+    const sp = document.createElement('span');
+    sp.className = 'char';
+    sp.textContent = ch;
+    els.textTarget.appendChild(sp);
+  });
+}
+
+els.startForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!els.name.value.trim() || !els.age.value) return alert('Please provide name and age');
+  resetTest();
+  targetString = genTarget(els.modeSelect.value);
+  renderTarget();
+  els.typingInput.focus();
+});
+
+function resetTest() {
+  clearInterval(timer); timer = null; running = false; index = 0; startTime = null;
+  wrongTyped = false;
+  els.time.textContent = '0.000'; els.wpm.textContent = '0';
+  document.querySelectorAll('.char').forEach(c => c.classList.remove('correct','wrong'));
+  els.typingInput.value = '';
+}
+
+function startTimer() {
+  startTime = performance.now();
+  running = true;
+  timer = setInterval(() => {
+    const t = (performance.now() - startTime) / 1000;
+    els.time.textContent = t.toFixed(3);
+    const wpmVal = (index / 5) / (t / 60 || 1);
+    els.wpm.textContent = Math.round(wpmVal) || 0;
+  }, 50);
+}
+
+els.typingInput.addEventListener('input', (e) => {
+  const val = e.target.value;
+  if (!running && val.length > 0) { startTimer(); }
+
+  index = val.length;
+  const chars = els.textTarget.querySelectorAll('.char');
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    const typed = val[i];
+    ch.classList.remove('correct','wrong');
+    if (typed === undefined) { }
+    else if (typed === ch.textContent) { ch.classList.add('correct'); }
+    else { ch.classList.add('wrong'); wrongTyped = true; }
+  }
+
+  if (val.length > targetString.length) {
+    els.typingInput.value = val.slice(0, targetString.length);
+    index = targetString.length;
+  }
+
+  const allCorrect = Array.from(chars).every(c => c.classList.contains('correct')) && index === chars.length;
+
+  // ✅ First attempt perfect → end test
+  if (allCorrect && !wrongTyped) { finishTest(); els.typingInput.disabled = true; }
+  // ❌ Wrong once → test continues until corrected
+  else if (allCorrect && wrongTyped) { finishTest(); }
+});
+
+function finishTest() {
+  if (timer) clearInterval(timer);
+  running = false;
+  const timeTaken = (performance.now() - startTime) / 1000;
+  els.time.textContent = timeTaken.toFixed(3);
+  if (!bestRecord || timeTaken < bestRecord) {
+    bestRecord = timeTaken;
+    localStorage.setItem('typing_best', String(bestRecord));
+  }
+  els.best.textContent = bestRecord.toFixed(3);
+}
+
+els.resetBtn.addEventListener('click', () => {
+  resetTest();
+  targetString = genTarget(els.modeSelect.value);
+  renderTarget();
+  els.typingInput.disabled = false;
+  els.typingInput.focus();
+});
+
+els.resetRecordBtn.addEventListener('click', () => {
+  localStorage.removeItem('typing_best');
+  bestRecord = null;
+  els.best.textContent = "-";
+  alert("Best record has been reset!");
+});
+
+targetString = genTarget(els.modeSelect.value);
+renderTarget();
+
+els.typingInput.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+els.modeSelect.addEventListener('change', () => { targetString = genTarget(els.modeSelect.value); renderTarget(); resetTest(); });
+els.filterSelect.addEventListener('change', () => { els.modeSelect.value = els.filterSelect.value; targetString = genTarget(els.modeSelect.value); renderTarget(); resetTest(); });
+
+const bg = document.querySelector('.bg-letters');
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+for (let i = 0; i < 40; i++) {
+  const span = document.createElement('span');
+  span.textContent = alphabet[Math.floor(Math.random() * alphabet.length)];
+  span.style.left = Math.random() * 100 + 'vw';
+  span.style.animationDuration = (5 + Math.random() * 10) + 's';
+  span.style.animationDelay = Math.random() * 5 + 's';
+  span.style.setProperty('--hue', Math.floor(Math.random() * 360));
+  bg.appendChild(span);
+}
+</script>
+</body>
+</html>

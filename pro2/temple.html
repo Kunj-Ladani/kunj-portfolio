@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Indian Temples Quiz</title>
+  <link rel="stylesheet" href="temple.css">
+</head>
+<body>
+  <!-- Background Icons -->
+  <div class="icons">
+    <div class="icon" style="left:10%; animation-delay:0s;">🏰</div>
+    <div class="icon" style="left:30%; animation-delay:3s;">🛕</div>
+    <div class="icon" style="left:50%; animation-delay:6s;">🙏</div>
+    <div class="icon" style="left:70%; animation-delay:9s;">📿</div>
+    <div class="icon" style="left:90%; animation-delay:12s;">👑</div>
+  </div>
+
+  <!-- Student Info Form -->
+  <div class="form-box" id="studentForm">
+    <h1>🎓 Student Registration</h1>
+    <input type="text" id="studentName" placeholder="Enter your name">
+    <input type="number" id="studentAge" placeholder="Enter your age">
+    <input type="text" id="studentSubject" placeholder="Enter your favourite subject">
+    <button onclick="startQuiz()">Start Quiz</button>
+  </div>
+
+  <!-- Quiz Box -->
+  <div class="quiz-box" id="quizBox">
+    <h2 id="question">Question</h2>
+    <div id="options"></div>
+    <div class="timer-container">
+      <div id="timeText">Time Left: 20s</div>
+      <div id="timerLine"></div>
+    </div>
+  </div>
+
+  <!-- Result Box -->
+  <div class="result-box" id="resultBox">
+    <h2>Quiz Completed 🎉</h2>
+    <p>👤 Name: <b id="showName"></b></p>
+    <p>✅ Your Score: <b id="showScore"></b></p>
+    <button class="home-btn" onclick="window.location.href='homepage.html'">🏠 Home</button>
+  </div>
+
+  <script src="temple.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Typing Speed Test</title>
+  <link rel="stylesheet" href="speedtest.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header"><h1>Test your typing skills</h1></div>
+    <div id="progressBar"><div id="progressFill"></div></div>
+    <div class="metrics">
+      <div class="metric"><h2 id="time">90</h2><p>seconds</p></div>
+      <div class="metric"><h2 id="wpm">0</h2><p>words/min</p></div>
+      <div class="metric"><h2 id="cpm">0</h2><p>chars/min</p></div>
+      <div class="metric"><h2 id="accuracy">0%</h2><p>% accuracy</p></div>
+    </div>
+    <div class="start-tip" id="startTip">Start typing</div>
+    <div id="wordBox"></div>
+    <input id="inputArea" autofocus />
+    <div id="resultBox"></div>
+    <button id="restartBtn">🔄 Restart</button>
+  </div>
+
+  <script>
+   
+  const wordBox = document.getElementById("wordBox");
+  const inputArea = document.getElementById("inputArea");
+  const timeDisplay = document.getElementById("time");
+  const wpmDisplay = document.getElementById("wpm");
+  const cpmDisplay = document.getElementById("cpm");
+  const accDisplay = document.getElementById("accuracy");
+  const startTip = document.getElementById("startTip");
+  const resultBox = document.getElementById("resultBox");
+  const restartBtn = document.getElementById("restartBtn");
+  const progressFill = document.getElementById("progressFill");
+
+  let chars = [];
+  let currentIndex = 0;
+  let correctCount = 0;
+  let wrongCount = 0;
+  let started = false;
+  let timeLeft = 90;
+  let timer = null;
+  const totalTime = 90;
+
+  const userName = prompt("Enter your name:") || "Guest";
+
+  function getRandomWords(count = 50, hard = false) {
+    const easy = ["cold","body","star","from","if","east","help","ball","game","fast","kind","want","walk","stop","test","cook","rain","fire"];
+    const hardWords = ["symphony","quantum","dynamic","illusion","cryptic","velocity","phantom","serenity","galaxy","nebula"];
+    const list = hard ? hardWords : easy;
+    return Array.from({length:count},()=>list[Math.floor(Math.random()*list.length)]).join(" ")+" ";
+  }
+
+  function loadText(extra = false, hard = false) {
+    const paragraph = getRandomWords(50, hard);
+    const newChars = paragraph.split('');
+    if (!extra) {
+      wordBox.innerHTML = '';
+      chars = [];
+      currentIndex = 0;
+    }
+    chars = chars.concat(newChars);
+    newChars.forEach((char, index) => {
+      const span = document.createElement('span');
+      span.innerText = char;
+      if (!extra && index === 0) span.classList.add('active');
+      wordBox.appendChild(span);
+    });
+  }
+
+  function startTimer() {
+    if (started) return;
+    started = true;
+    startTip.style.display = 'none';
+
+    timer = setInterval(() => {
+      timeLeft--;
+      timeDisplay.textContent = timeLeft;
+      progressFill.style.width = `${(timeLeft/totalTime)*100}%`;
+
+      updateStats();
+      if (timeLeft <= 45) { loadText(true,true); } // harder words later
+
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        inputArea.disabled = true;
+        showResult();
+      }
+    }, 1000);
+  }
+
+  function updateStats() {
+    const totalTyped = correctCount + wrongCount;
+    const minutes = (totalTime - timeLeft) / 60;
+    const wpm = Math.round((correctCount / 5) / minutes || 0);
+    const cpm = Math.round(correctCount / minutes || 0);
+    const accuracy = totalTyped > 0 ? Math.round((correctCount / totalTyped) * 100) : 0;
+
+    wpmDisplay.textContent = wpm;
+    cpmDisplay.textContent = cpm;
+    accDisplay.textContent = `${accuracy}%`;
+
+    wordBox.style.boxShadow = accuracy > 90 ? "0 0 20px green" : accuracy < 60 ? "0 0 20px red" : "0 4px 20px rgba(0,0,0,0.1)";
+  }
+
+  inputArea.addEventListener("keydown", (e) => {
+    startTimer();
+    const spans = wordBox.querySelectorAll("span");
+    if (e.key === "Backspace") {
+      if (currentIndex > 0) {
+        spans[currentIndex].classList.remove("active");
+        currentIndex--;
+        spans[currentIndex].classList.remove("correct","incorrect");
+        spans[currentIndex].classList.add("active");
+      }
+      e.preventDefault(); return;
+    }
+    if (currentIndex >= chars.length-5) loadText(true);
+
+    if (e.key.length === 1) {
+      const currentChar = chars[currentIndex];
+      if (!currentChar) return;
+      if (e.key === currentChar) { spans[currentIndex].classList.add("correct"); correctCount++; }
+      else { spans[currentIndex].classList.add("incorrect"); wrongCount++; }
+      spans[currentIndex].classList.remove("active");
+      currentIndex++;
+      if (currentIndex < spans.length) spans[currentIndex].classList.add("active");
+    }
+    updateStats();
+  });
+
+  function generateBackgroundLetters() {
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const colors = ["#ffebee","#f3e5f5","#e8eaf6","#e3f2fd","#e0f7fa",
+                    "#e8f5e9","#f9fbe7","#fffde7","#fff3e0","#fbe9e7"];
+    for (let i=0;i<60;i++){
+      const span=document.createElement("span");
+      span.className="bg-letter";
+      span.innerText=letters[Math.floor(Math.random()*letters.length)];
+      span.style.left=`${Math.random()*100}vw`;
+      span.style.top=`${Math.random()*-100}vh`;
+      span.style.fontSize=`${20+Math.random()*60}px`;
+      span.style.color=colors[Math.floor(Math.random()*colors.length)];
+      span.style.animationDuration=`${6+Math.random()*6}s`;
+      document.body.appendChild(span);
+    }
+  }
+
+  function showResult() {
+    resultBox.innerHTML=`🎉 ${userName}, your result → WPM: ${wpmDisplay.textContent}, CPM: ${cpmDisplay.textContent}, Accuracy: ${accDisplay.textContent}`;
+    restartBtn.style.display="inline-block";
+  }
+
+  restartBtn.addEventListener("click",()=>location.reload());
+
+  // ✅ Only one onload
+  window.onload=()=>{
+    loadText();
+    generateBackgroundLetters();
+    inputArea.focus();
+  };
+</script>
+
+ 
+</body>
+</html>
